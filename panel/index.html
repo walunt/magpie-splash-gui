@@ -23,34 +23,35 @@
       <div class="field" data-field="idleMinutes">
         <label for="idleMinutes" data-t="idle"></label>
         <select id="idleMinutes" name="idleMinutes">
-          <option value="1" data-t="idle1"></option>
-          <option value="2" data-t="idle2"></option>
-          <option value="5" data-t="idle5"></option>
-          <option value="10" data-t="idle10"></option>
-          <option value="15" data-t="idle15"></option>
-          <option value="30" data-t="idle30"></option>
-          <option value="60" data-t="idle60"></option>
+          <option value="1">1 分钟</option>
+          <option value="2">2 分钟</option>
+          <option value="5" selected>5 分钟（推荐）</option>
+          <option value="10">10 分钟</option>
+          <option value="15">15 分钟</option>
+          <option value="30">30 分钟</option>
+          <option value="60">1 小时</option>
         </select>
       </div>
       <div class="field" data-field="startupMinutes">
         <label for="startupMinutes" data-t="startup"></label>
         <select id="startupMinutes" name="startupMinutes">
-          <option value="5" data-t="startup5"></option>
-          <option value="10" data-t="startup10"></option>
-          <option value="15" data-t="startup15"></option>
-          <option value="30" data-t="startup30"></option>
-          <option value="60" data-t="startup60"></option>
+          <option value="5">5 分钟</option>
+          <option value="10" selected>10 分钟（推荐）</option>
+          <option value="15">15 分钟</option>
+          <option value="30">30 分钟</option>
+          <option value="60">1 小时</option>
         </select>
       </div>
     </div>
     <div class="field" data-field="args">
       <label for="args" data-t="args"></label>
-      <div class="presets" data-t="argsPresets">
-        <button type="button" class="preset" data-arg="--max-memory=28G" data-t="presetMemory">最大内存 28G</button>
-        <button type="button" class="preset" data-arg="--max-memory=16G" data-t="presetMemory16">最大内存 16G</button>
-        <button type="button" class="preset" data-arg="--kv-format=int8" data-t="presetKV">KV 缓存 int8</button>
-        <button type="button" class="preset" data-arg="--state-format=fp32" data-t="presetState">状态格式 fp32</button>
-        <button type="button" class="preset" data-arg="--decode-share=0.5" data-t="presetDecode">解码共享 0.5</button>
+      <div class="presets">
+        <span data-t="argsPresets" style="width: 100%; opacity: 0.7; font-size: 12px; margin-bottom: 4px;">常用预设（点击添加）：</span>
+        <button type="button" class="preset" data-arg="--max-memory=28G">最大内存 28G</button>
+        <button type="button" class="preset" data-arg="--max-memory=16G">最大内存 16G</button>
+        <button type="button" class="preset" data-arg="--kv-format=int8">KV 缓存 int8</button>
+        <button type="button" class="preset" data-arg="--state-format=fp32">状态格式 fp32</button>
+        <button type="button" class="preset" data-arg="--decode-share=0.5">解码共享 0.5</button>
       </div>
       <textarea id="args" name="args" rows="4" placeholder="--max-memory=28G&#10;--kv-format=int8" spellcheck="false"></textarea>
       <small data-t="argsHint"></small>

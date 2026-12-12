@@ -41,6 +41,26 @@
   function localize(lang) {
     strings = /^zh/i.test(lang || '') ? STRINGS.zh : STRINGS.en;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = strings[el.getAttribute('data-t')]; });
+    // Localize select options
+    document.querySelectorAll('#idleMinutes option').forEach(function (opt) {
+      var key = 'idle' + opt.value;
+      if (strings[key]) opt.textContent = strings[key];
+    });
+    document.querySelectorAll('#startupMinutes option').forEach(function (opt) {
+      var key = 'startup' + opt.value;
+      if (strings[key]) opt.textContent = strings[key];
+    });
+    // Localize preset buttons
+    document.querySelectorAll('.preset').forEach(function (btn) {
+      var arg = btn.getAttribute('data-arg');
+      var key = null;
+      if (arg === '--max-memory=28G') key = 'presetMemory';
+      else if (arg === '--max-memory=16G') key = 'presetMemory16';
+      else if (arg === '--kv-format=int8') key = 'presetKV';
+      else if (arg === '--state-format=fp32') key = 'presetState';
+      else if (arg === '--decode-share=0.5') key = 'presetDecode';
+      if (key && strings[key]) btn.textContent = strings[key];
+    });
   }
 
   function fill(options) {
