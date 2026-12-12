@@ -5,6 +5,11 @@ import { ModelRunner } from './models.mjs';
 const locale = process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || Intl.DateTimeFormat().resolvedOptions().locale || '';
 const t = /^zh/i.test(locale) ? zh => zh : (_zh, en) => en;
 
+// Nominal provider API base. Managed mode never connects here: the plugin
+// spawns a server on a dynamic loopback port and forwards requests to it.
+// This value only satisfies the OpenCode provider config schema.
+const NOMINAL_BASE = 'http://127.0.0.1:8000/v1';
+
 // The settings panel writes null for cleared fields so they reset whether Magpie merges or replaces options.
 function normalize(options) {
   return Object.fromEntries(Object.entries(options ?? {}).filter(([, value]) => value !== null && value !== ''));
@@ -47,14 +52,14 @@ export default async function SplashPlugin(input, rawOptions = {}) {
   return {
     config: async cfg => {
       cfg.provider ??= {};
-      cfg.provider.splash ??= { name: 'Splash', npm: '@ai-sdk/openai-compatible', api: 'http://127.0.0.1:8000/v1', models: await refresh() };
+      cfg.provider.splash ??= { name: 'Splash', npm: '@ai-sdk/openai-compatible', api: NOMINAL_BASE, models: await refresh() };
     },
     provider: {
       id: 'splash',
       async models() {
         const models = await refresh();
         return Object.fromEntries(Object.entries(models).map(([id, model]) => [id, {
-          ...model, api: { id, url: 'http://127.0.0.1:8000/v1', npm: '@ai-sdk/openai-compatible' },
+          ...model, api: { id, url: NOMINAL_BASE, npm: '@ai-sdk/openai-compatible' },
           capabilities: { reasoning: true, toolcall: true, attachment: model.modalities.input.includes('image'), input: { text: true, image: model.modalities.input.includes('image') }, output: { text: true } },
           cost: { input: 0, output: 0, cache: { read: 0, write: 0 } },
         }]));
@@ -80,10 +85,10 @@ export default async function SplashPlugin(input, rawOptions = {}) {
       },
       async loader(getAuth) {
         return {
-          baseURL: 'http://127.0.0.1:8000/v1',
+          baseURL: NOMINAL_BASE,
           async fetch(request, init = {}) {
             const url = new URL(typeof request === 'string' || request instanceof URL ? request : request.url);
-            const root = new URL('http://127.0.0.1:8000/v1');
+            const root = new URL(NOMINAL_BASE);
             if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname.replace(/\/$/, '') + '/')) throw new Error('Unexpected Splash request URL');
             const path = url.pathname.slice(root.pathname.replace(/\/$/, '').length) + url.search;
             if (path === '/models' && (!init.method || init.method === 'GET')) {

@@ -46,12 +46,16 @@ export async function discoverModels(directory = defaultModelsDir) {
           }
         }
       }
-      const configPath = join(assembly, 'config.json');
+      // The context window lives in the assembly's config.json; some layouts
+      // keep it under target/ instead, so fall back there before giving up.
       let context;
-      try {
-        const config = JSON.parse(await readFile(configPath, 'utf8'));
-        context = config.text_config?.max_position_embeddings ?? config.max_position_embeddings;
-      } catch {}
+      for (const configPath of [join(assembly, 'config.json'), join(assembly, 'target', 'config.json')]) {
+        try {
+          const config = JSON.parse(await readFile(configPath, 'utf8'));
+          context = config.text_config?.max_position_embeddings ?? config.max_position_embeddings;
+          if (Number.isInteger(context)) break;
+        } catch {}
+      }
       found.set(id, {
         id,
         root: assembly,

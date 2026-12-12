@@ -20,16 +20,13 @@ async function freePort() {
 export class Splash {
   constructor(options = {}) {
     this.options = options;
-    this.baseURL = options.baseURL?.replace(/\/$/, '');
-    this.external = Boolean(this.baseURL);
-    this.apiKey = options.apiKey || (this.external ? 'local' : randomBytes(24).toString('hex'));
+    this.apiKey = options.apiKey || randomBytes(24).toString('hex');
     this.active = 0;
     this.closed = false;
     this.idleAt = undefined;
   }
 
   get state() {
-    if (this.external) return 'external';
     if (this.closed) return 'closed';
     if (this.starting) return 'starting';
     return this.child ? 'running' : 'stopped';
@@ -37,7 +34,6 @@ export class Splash {
 
   async ensure() {
     if (this.closed) throw new Error('Splash provider is closed');
-    if (this.external) return;
     if (this.starting) return this.starting;
     if (this.child) return;
     this.starting = this.start();
@@ -85,7 +81,7 @@ export class Splash {
     });
     this.exited = exited;
     exited.then(() => { if (this.child === child) this.child = undefined; });
-    const deadline = Date.now() + (this.options.startupMs ?? 600000);
+    const deadline = Date.now() + (this.options.startupMs ?? 300000);
     try {
       while (Date.now() < deadline) {
         if (failure) throw failure;
@@ -99,7 +95,7 @@ export class Splash {
         } catch {}
         await Promise.race([delay(100), exited]);
       }
-      throw new Error(`Splash startup timed out after ${this.options.startupMs ?? 600000} ms: ${stderr}`);
+      throw new Error(`Splash startup timed out after ${this.options.startupMs ?? 300000} ms: ${stderr}`);
     } catch (error) { await this.stop(); throw error; }
   }
 
@@ -123,8 +119,8 @@ export class Splash {
 
   release() {
     this.active--;
-    if (!this.active && !this.external && !this.closed && this.child) {
-      const idleMs = this.options.idleMs ?? 300000;
+    if (!this.active && !this.closed && this.child) {
+      const idleMs = this.options.idleMs ?? 600000;
       if (idleMs < 0) {
         // idleMs === -1 means "keep mounted": never schedule an idle release.
         this.idleAt = undefined;

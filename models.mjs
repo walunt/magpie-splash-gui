@@ -1,7 +1,7 @@
 import { Splash } from './lifecycle.mjs';
 
 export class ModelRunner {
-  constructor(options, getAuth) { this.options = options; this.getAuth = getAuth; this.queue = []; this.runtime = undefined; this.switching = false; this.lastError = undefined; }
+  constructor(options) { this.options = options; this.queue = []; this.runtime = undefined; this.switching = false; this.lastError = undefined; }
   isRunning(id) {
     return this.runtime?.options.model?.id === id && ['starting', 'running'].includes(this.runtime.state);
   }

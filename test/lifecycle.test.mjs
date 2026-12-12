@@ -38,17 +38,3 @@ test('a missing executable reports startup failure and can be closed', async () 
   await assert.rejects(s.request('/chat/completions', {}), /ENOENT|exited/);
   await s.close();
 });
-
-test('external server survives plugin close and idle', async () => {
-  const owner = new Splash(options);
-  try {
-    await owner.ensure();
-    const attached = new Splash({ baseURL: owner.baseURL, idleMs: 1 });
-    const response = await attached.request('/chat/completions');
-    const pid = Number(response.headers.get('x-pid'));
-    await response.text();
-    await attached.close();
-    await delay(100);
-    assert.doesNotThrow(() => process.kill(pid, 0));
-  } finally { await owner.close(); }
-});

@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.2.4
+## 0.2.6
+
+- Remove dead `external` mode code from `lifecycle.mjs` (leftover from the removed external-service mode)
+- Centralize the nominal provider API base as `NOMINAL_BASE` in `index.mjs` (managed mode uses dynamic ports, so this value only satisfies the config schema)
+- Remove unused `getAuth` parameter from `ModelRunner`
+- Unify default timeouts: idle 10 minutes, startup 5 minutes (matching the settings panel defaults)
+- `discovery.mjs`: fall back to `target/config.json` when reading the context window, so models without a root-level `config.json` still report their real window instead of the 1M default
+- Settings panel: localize dropdown options and preset buttons via `data-t` attributes instead of hardcoded if/else mappings
+- Bump version to 0.2.6
+
+## 0.2.5
 
 - Idle timeout default changed to 10 minutes; added "Keep mounted (never release)" option (idleMs = -1)
 - Startup timeout default changed to 5 minutes; added 3-minute option
