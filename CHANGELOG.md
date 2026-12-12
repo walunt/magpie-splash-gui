@@ -2,21 +2,24 @@
 
 ## 0.2.0
 
-- Add a settings panel on the Splash provider page and in Settings → Plugins to switch between managed and external mode and edit options with validation.
-- Show the resident model, active requests, release countdown and installed model count on the provider card; external mode shows whether the service is reachable.
-- Add "Release model" and "Rescan models" card actions on Magpie versions that support them.
-- Skip the disk scan for requests to an already running model; rescan only before starting a process or for unknown models, and share concurrent scans.
-- Treat `null` and empty option values as unset.
-- Localize plugin strings to English or Chinese from the system locale.
-- Add Magpie display name, bilingual summary and package description.
-- Raise the default context window to 262144 tokens (256K), capped by each installed model's declared window; explicit context options still take precedence.
+- Fix race condition in `ModelRunner.drain()` that could crash when runtime options were undefined
+- Fix `Splash.stop()` to properly handle process group cleanup and orphaned processes
+- Add try-catch around `JSON.parse` in fetch handler to return friendly 400 errors for invalid JSON
+- Improve `discovery.mjs` error messages for broken symlinks and missing model files
+- Use actual `reasoning.thinks` value from model.json instead of hardcoding `reasoning: true`
+- Use actual `reasoning.efforts` from model.json for variants, with better fallback list
+- Add error state display in usage card when Splash startup fails
+- Add `.gitignore` for node_modules, logs, and .DS_Store
+- Add `repository` field to package.json
+- Bump version to 0.2.0
 
 ## 0.1.0
 
-- Detect local-path CLI support before starting Splash; installed versions without it use the model ID in offline mode.
-- Discover installed Splash assemblies from disk and refresh the provider catalog without starting inference.
-- Route requests to the selected local model, draining active streams before switching processes.
-- Enable managed local Splash without asking for an API key, using Magpie's keyless authorization method.
-- Add a Magpie/OpenCode Splash provider with lazy startup, shared requests and stream-aware idle shutdown.
-- Supervise owned process groups across host exit, including SIGKILL; allow externally managed services without taking process ownership.
-- Configure model, context, vision, memory arguments and startup/idle deadlines.
+- Initial release for Splash 1.8.0+ GUI app
+- Managed mode only: auto-discover local models from `.resolved/*/model.json`
+- Spawn `server.server` via app's bundled Python instead of splash CLI
+- Synthesize `local/<folder>` model IDs matching Splash app behavior
+- Remove external mode, context overrides, and supervisor process
+- Remove `--max-context` to let Splash use model defaults
+- Update settings panel: remove mode switch, baseURL, context, model fields
+- Use Splash app icon from bundle

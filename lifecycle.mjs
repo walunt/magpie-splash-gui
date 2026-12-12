@@ -114,7 +114,9 @@ export class Splash {
     // The server and its engine share a process group; SIGTERM drains, then
     // escalate. SPLASH_APP_PID alone cannot stop it when the host lives on.
     try { process.kill(-child.pid, 'SIGTERM'); } catch (e) { if (e.code !== 'ESRCH') throw e; }
-    const escalation = setTimeout(() => { try { process.kill(-child.pid, 'SIGKILL'); } catch {} }, 5000);
+    const escalation = setTimeout(() => {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch {}
+    }, 5000);
     escalation.unref?.();
     try { await this.stopping; } finally { clearTimeout(escalation); this.stopping = undefined; }
   }

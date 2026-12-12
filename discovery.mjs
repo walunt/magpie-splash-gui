@@ -36,8 +36,14 @@ export async function discoverModels(directory = defaultModelsDir) {
         if (!file.path.startsWith('/') && !file.path.startsWith('~')) throw new Error('Invalid assembly path');
         // Verify the files the server actually loads exist; skip the rest.
         if (/^target\/.*\.(safetensors|gguf)$/.test(name) || name === 'draft/config.json') {
-          const info = await stat(file.path.replace(/^~(?=\/|$)/, homedir()));
-          if (!info.isFile()) throw new Error('Missing model file');
+          const path = file.path.replace(/^~(?=\/|$)/, homedir());
+          try {
+            const info = await stat(path);
+            if (!info.isFile()) throw new Error('Missing model file');
+          } catch (error) {
+            if (error.code === 'ENOENT') throw new Error(`Model file missing or symlink broken: ${name}`);
+            throw error;
+          }
         }
       }
       const configPath = join(assembly, 'config.json');

@@ -1,7 +1,7 @@
 import { Splash } from './lifecycle.mjs';
 
 export class ModelRunner {
-  constructor(options, getAuth) { this.options = options; this.getAuth = getAuth; this.queue = []; this.runtime = undefined; this.switching = false; }
+  constructor(options, getAuth) { this.options = options; this.getAuth = getAuth; this.queue = []; this.runtime = undefined; this.switching = false; this.lastError = undefined; }
   isRunning(id) {
     return this.runtime?.options.model?.id === id && ['starting', 'running'].includes(this.runtime.state);
   }
@@ -36,7 +36,8 @@ export class ModelRunner {
   async drain() {
     if (this.switching || !this.queue.length) return;
     const first = this.queue[0];
-    if (this.runtime?.options.model.id !== first.model.id) {
+    const currentId = this.runtime?.options?.model?.id;
+    if (currentId !== first.model.id) {
       if (this.runtime?.active) return;
       this.switching = true;
       try {
@@ -44,13 +45,17 @@ export class ModelRunner {
         this.runtime = new Splash({ ...this.options, model: first.model,
           onRelease: () => { void this.drain(); },
         });
+        this.lastError = undefined;
+      } catch (error) {
+        this.lastError = error;
+        throw error;
       } finally { this.switching = false; }
     }
-    while (this.queue.length && this.queue[0].model.id === this.runtime.options.model.id) {
+    while (this.queue.length && this.queue[0].model.id === this.runtime?.options?.model?.id) {
       const item = this.queue.shift();
       item.init.signal?.removeEventListener('abort', item.abort);
       this.runtime.request(item.path, item.init).then(item.resolve, item.reject);
     }
-    if (!this.runtime.active && this.queue.length) void this.drain();
+    if (!this.runtime?.active && this.queue.length) void this.drain();
   }
 }

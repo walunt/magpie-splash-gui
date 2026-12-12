@@ -1,9 +1,13 @@
 {
   "name": "magpie-splash-gui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Use locally installed Splash models in Magpie, started on demand and released when idle.",
   "type": "module",
   "main": "./index.mjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/walunt/magpie-splash-gui.git"
+  },
   "files": ["index.mjs", "discovery.mjs", "models.mjs", "lifecycle.mjs", "panel/", "README.md"],
   "keywords": ["opencode", "opencode-plugin", "provider", "splash"],
   "magpie": {

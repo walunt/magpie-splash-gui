@@ -28,10 +28,10 @@ export default async function SplashPlugin(input, rawOptions = {}) {
   async function scan() {
     const installed = await discoverModels(options.modelsDir || defaultModelsDir);
     catalog = new Map(installed.map(model => [model.id, { ...model,
-      name: model.id, reasoning: true, tool_call: true,
+      name: model.id, reasoning: model.reasoning?.thinks ?? true, tool_call: true,
       modalities: { input: model.vision ? ['text', 'image'] : ['text'], output: ['text'] },
       limit: { context: model.context ?? 1048576, output: Math.min(32768, Math.floor((model.context ?? 1048576) / 4)) },
-      variants: Object.fromEntries((model.reasoning?.efforts?.length ? model.reasoning.efforts : ['none', 'low', 'medium', 'high', 'xhigh']).map(effort => [effort, { reasoningEffort: effort }])),
+      variants: Object.fromEntries((model.reasoning?.efforts?.length ? model.reasoning.efforts : ['low', 'high', 'xhigh']).map(effort => [effort, { reasoningEffort: effort }])),
     }]));
     return Object.fromEntries([...catalog].map(([id, { root, context, vision, ...model }]) => [id, model]));
   }
@@ -87,7 +87,12 @@ export default async function SplashPlugin(input, rawOptions = {}) {
               await refresh();
               return Response.json({ object: 'list', data: [...catalog.keys()].map(id => ({ id, object: 'model', owned_by: 'splash' })) });
             }
-            const body = JSON.parse(typeof init.body === 'string' ? init.body : new TextDecoder().decode(init.body));
+            let body;
+            try {
+              body = JSON.parse(typeof init.body === 'string' ? init.body : new TextDecoder().decode(init.body));
+            } catch {
+              return Response.json({ error: { message: 'Invalid JSON request body', type: 'invalid_request_error' } }, { status: 400 });
+            }
             // Rescan only when a process has to start, so its arguments come from the current install.
             if (!catalog.has(body.model) || !runner.isRunning(body.model)) await refresh();
             const model = catalog.get(body.model);
@@ -99,7 +104,8 @@ export default async function SplashPlugin(input, rawOptions = {}) {
       async usage() {
         const status = runner.status();
         let display = t('未加载', 'not loaded');
-        if (status.state === 'starting') display = t(`${status.model} · 启动中`, `${status.model} · starting`);
+        if (runner.lastError) display = t(`启动失败：${runner.lastError.message}`, `Startup failed: ${runner.lastError.message}`);
+        else if (status.state === 'starting') display = t(`${status.model} · 启动中`, `${status.model} · starting`);
         else if (status.state === 'running') {
           display = status.active
             ? t(`${status.model} · ${status.active} 个请求进行中`, `${status.model} · ${status.active} active`)
