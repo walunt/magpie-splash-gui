@@ -49,8 +49,8 @@ splash/local/<模型目录名>
 ```
 
 例如：
-- `splash/local/Bill09219_Qwen4-35B-A3B-QAT-5.2bit-MLX`
-- `splash/local/detectivevoke_Qwen4-35B-A3B-Pi-Hermes-Concise-UD-Q4_K_M-GGUF`
+- `splash/local/My-Qwen-Model`
+- `splash/local/My-LLama-Model-GGUF`
 
 首次请求时插件会自动启动 Splash 服务，空闲 5 分钟后自动释放。
 
@@ -90,7 +90,7 @@ splash/local/<模型目录名>
 插件自动从 Splash 模型目录生成模型 ID：
 
 - **本地模型**：`local/<目标目录名>`
-  - 例如：`/Users/walunt/mlx-models/Qwen4-35B-A3B` → `local/Qwen4-35B-A3B`
+  - 例如：`/Users/yourname/models/My-Qwen-Model` → `local/My-Qwen-Model`
 - **Hub 模型**：`owner/repo[:variant]`
   - 例如：`mlx-community/Qwen3.8-27B-4bit`
 
