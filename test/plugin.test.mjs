@@ -47,6 +47,22 @@ test('null and empty options fall back to defaults', async () => {
   assert.equal(plugin.auth.methods[0].keyless, true);
 });
 
+test('idleMs -1 keeps the model mounted without idle release', async () => {
+  const plugin = await Plugin({}, { modelsDir: '/nonexistent', idleMs: -1 });
+  assert.equal(plugin.auth.methods[0].keyless, true);
+  const runner = new ModelRunner({ command: server, idleMs: -1 });
+  try {
+    const response = await runner.request(model('a'), '/chat/completions', {});
+    await response.text();
+    // idleAt stays undefined when keep-mounted is on; no idle timer is scheduled.
+    assert.equal(runner.status().idleAt, undefined);
+    // Wait briefly to confirm no idle release happens.
+    await delay(200);
+    const pid = Number(response.headers.get('x-pid'));
+    assert.doesNotThrow(() => process.kill(pid, 0));
+  } finally { await runner.runtime?.close(); }
+});
+
 async function panelOptions() {
   const context = { URL };
   vm.createContext(context);
@@ -69,9 +85,12 @@ test('panel form round-trips options and clears fields with null', async () => {
 test('panel form validates input', async () => {
   const { toForm, fromForm } = await panelOptions();
   const base = toForm({});
-  assert.equal(fromForm({ ...base, idleMinutes: '0' }).errors.idleMinutes, 'positive');
+  assert.equal(fromForm({ ...base, idleMinutes: '-1' }).errors.idleMinutes, 'positive');
   assert.equal(fromForm({ ...base, args: '--port=1' }).errors.args, 'reserved:--port');
   assert.equal(fromForm({ ...base, args: '--max-memory 28G' }).errors.args, 'line');
+  // idleMinutes 0 means keep mounted: idleMs becomes -1.
+  assert.equal(fromForm({ ...base, idleMinutes: '0' }).options.idleMs, -1);
+  assert.equal(toForm({ idleMs: -1 }).idleMinutes, '0');
   const ok = fromForm({ ...base, modelsDir: '/custom/models', splashRoot: '/custom/splash' }).options;
   assert.equal(ok.modelsDir, '/custom/models');
   assert.equal(ok.splashRoot, '/custom/splash');

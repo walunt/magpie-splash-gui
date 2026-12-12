@@ -60,8 +60,8 @@ splash/local/<模型目录名>
 |------|--------|------|
 | `splashRoot` | `/Applications/Splash.app/Contents/Resources/splash` | Splash 应用资源目录 |
 | `modelsDir` | `~/Library/Application Support/Splash/models` | 模型目录 |
-| `idleMs` | `300000` | 空闲多久后退出（毫秒） |
-| `startupMs` | `600000` | 启动最长等待（毫秒） |
+| `idleMs` | `600000` | 空闲多久后退出（毫秒），`-1` 表示一直挂载 |
+| `startupMs` | `300000` | 启动最长等待（毫秒） |
 | `args` | `[]` | 额外 serve 参数，如 `["--max-memory=28G"]` |
 
 ### 设置面板

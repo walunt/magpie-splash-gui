@@ -125,9 +125,14 @@ export class Splash {
     this.active--;
     if (!this.active && !this.external && !this.closed && this.child) {
       const idleMs = this.options.idleMs ?? 300000;
-      this.idleAt = Date.now() + idleMs;
-      this.timer = setTimeout(() => { void this.stop(); }, idleMs);
-      this.timer.unref?.();
+      if (idleMs < 0) {
+        // idleMs === -1 means "keep mounted": never schedule an idle release.
+        this.idleAt = undefined;
+      } else {
+        this.idleAt = Date.now() + idleMs;
+        this.timer = setTimeout(() => { void this.stop(); }, idleMs);
+        this.timer.unref?.();
+      }
     }
     this.options.onRelease?.();
   }

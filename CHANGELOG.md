@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.4
+
+- Idle timeout default changed to 10 minutes; added "Keep mounted (never release)" option (idleMs = -1)
+- Startup timeout default changed to 5 minutes; added 3-minute option
+- Usage card shows "idle (keep mounted)" when the model is resident with no idle release scheduled
+- Bump version to 0.2.4
+
+## 0.2.3
+
+- Fix select dropdowns showing empty: preserve default selected option when no value set
+
+## 0.2.2
+
+- Fix panel presets and dropdowns: add default text, localizable options
+
+## 0.2.1
+
+- Bump version
+
 ## 0.2.0
 
 - Fix race condition in `ModelRunner.drain()` that could crash when runtime options were undefined

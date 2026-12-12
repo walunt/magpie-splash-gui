@@ -12,7 +12,7 @@
       modelsDir: text(options.modelsDir),
       splashRoot: text(options.splashRoot),
       args: Array.isArray(options.args) ? options.args.join('\n') : '',
-      idleMinutes: typeof options.idleMs === 'number' ? String(options.idleMs / 60000) : '',
+      idleMinutes: typeof options.idleMs === 'number' ? String(options.idleMs < 0 ? 0 : options.idleMs / 60000) : '',
       startupMinutes: typeof options.startupMs === 'number' ? String(options.startupMs / 60000) : '',
     };
   }
@@ -23,12 +23,19 @@
     var next = Object.assign({}, current || {});
     function set(key, value) { next[key] = value === '' || value === undefined ? null : value; }
 
-    ['idleMinutes', 'startupMinutes'].forEach(function (field) {
-      var value = form[field].trim();
-      var number = Number(value);
-      if (value && !(isFinite(number) && number > 0)) errors[field] = 'positive';
-      set(field === 'idleMinutes' ? 'idleMs' : 'startupMs', value ? Math.round(number * 60000) : '');
-    });
+    // idleMinutes: 0 means "keep mounted" (idleMs = -1, never release).
+    var idle = form.idleMinutes.trim();
+    if (idle === '0') set('idleMs', -1);
+    else {
+      var idleNumber = Number(idle);
+      if (idle && !(isFinite(idleNumber) && idleNumber > 0)) errors.idleMinutes = 'positive';
+      set('idleMs', idle ? Math.round(idleNumber * 60000) : '');
+    }
+
+    var startup = form.startupMinutes.trim();
+    var startupNumber = Number(startup);
+    if (startup && !(isFinite(startupNumber) && startupNumber > 0)) errors.startupMinutes = 'positive';
+    set('startupMs', startup ? Math.round(startupNumber * 60000) : '');
 
     set('modelsDir', form.modelsDir.trim());
     set('splashRoot', form.splashRoot.trim());

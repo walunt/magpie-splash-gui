@@ -17,8 +17,11 @@ function minutes(ms) {
 
 export default async function SplashPlugin(input, rawOptions = {}) {
   const options = normalize(rawOptions);
-  for (const key of ['idleMs', 'startupMs']) {
+  for (const key of ['startupMs']) {
     if (options[key] !== undefined && (!Number.isFinite(options[key]) || options[key] <= 0)) throw new Error(`Splash ${key} must be positive`);
+  }
+  if (options.idleMs !== undefined && !(Number.isFinite(options.idleMs) && (options.idleMs === -1 || options.idleMs > 0))) {
+    throw new Error('Splash idleMs must be positive or -1 (keep mounted)');
   }
   const splashRoot = options.splashRoot || '/Applications/Splash.app/Contents/Resources/splash';
   const runner = new ModelRunner({ ...options, splashRoot });
@@ -109,7 +112,7 @@ export default async function SplashPlugin(input, rawOptions = {}) {
         else if (status.state === 'running') {
           display = status.active
             ? t(`${status.model} · ${status.active} 个请求进行中`, `${status.model} · ${status.active} active`)
-            : `${status.model} · ${status.idleAt ? minutes(status.idleAt - Date.now()) : t('空闲', 'idle')}`;
+            : `${status.model} · ${status.idleAt ? minutes(status.idleAt - Date.now()) : t('空闲（一直挂载）', 'idle (keep mounted)')}`;
         }
         if (status.queued) display += t(` · ${status.queued} 个排队`, ` · ${status.queued} queued`);
         const result = {
