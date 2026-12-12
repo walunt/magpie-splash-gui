@@ -6,8 +6,6 @@
       idle: '空闲多久后退出', startup: '启动最长等待',
       idle1: '1 分钟', idle2: '2 分钟', idle5: '5 分钟', idle10: '10 分钟（推荐）', idle15: '15 分钟', idle30: '30 分钟', idle60: '1 小时', idle0: '一直挂载（不自动释放）',
       startup3: '3 分钟', startup5: '5 分钟（推荐）', startup10: '10 分钟', startup15: '15 分钟', startup30: '30 分钟', startup60: '1 小时',
-      concurrency: '最大并发请求', concurrencyDefault: '默认（4）', concurrency1: '1 个请求', concurrency2: '2 个请求', concurrency4: '4 个请求', concurrency6: '6 个请求', concurrency8: '8 个请求（最大）',
-      concurrencyHint: '同时处理的请求数。越多响应越慢，但能同时服务更多客户端。最大 8。',
       args: '额外 serve 参数', argsPresets: '常用预设（点击添加）：',
       presetMemory: '最大内存 28G', presetMemory16: '最大内存 16G', presetKV: 'KV 缓存 int8', presetState: '状态格式 fp32', presetDecode: '解码共享 0.5',
       argsHint: '每行一个参数，例如 --max-memory=28G。不要填模型、端口、上下文等插件管理的参数。',
@@ -25,8 +23,6 @@
       idle: 'Stop after idle', startup: 'Startup timeout',
       idle1: '1 minute', idle2: '2 minutes', idle5: '5 minutes', idle10: '10 minutes (recommended)', idle15: '15 minutes', idle30: '30 minutes', idle60: '1 hour', idle0: 'Keep mounted (never release)',
       startup3: '3 minutes', startup5: '5 minutes (recommended)', startup10: '10 minutes', startup15: '15 minutes', startup30: '30 minutes', startup60: '1 hour',
-      concurrency: 'Max concurrent requests', concurrencyDefault: 'Default (4)', concurrency1: '1 request', concurrency2: '2 requests', concurrency4: '4 requests', concurrency6: '6 requests', concurrency8: '8 requests (max)',
-      concurrencyHint: 'Requests processed at once. More means slower per-request but more clients served together. Max 8.',
       args: 'Extra serve arguments', argsPresets: 'Common presets (click to add):',
       presetMemory: 'Max memory 28G', presetMemory16: 'Max memory 16G', presetKV: 'KV cache int8', presetState: 'State format fp32', presetDecode: 'Decode share 0.5',
       argsHint: 'One argument per line, e.g. --max-memory=28G. Do not set model, port, context or other options the plugin manages.',
@@ -65,7 +61,7 @@
 
   function read() {
     var values = {};
-    ['modelsDir', 'splashRoot', 'args', 'idleMinutes', 'startupMinutes', 'concurrency'].forEach(function (key) {
+    ['modelsDir', 'splashRoot', 'args', 'idleMinutes', 'startupMinutes'].forEach(function (key) {
       values[key] = form.elements[key].value;
     });
     return values;

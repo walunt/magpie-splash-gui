@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.8
+
+- Remove concurrency dropdown from settings panel (Magpie's provider card already has its own concurrency control)
+- Remove `concurrency` option validation and `--max-concurrent-requests` passthrough
+- Remove `--max-concurrent-requests` from reserved args list
+- Bump version to 0.2.8
+
 ## 0.2.7
 
 - Add concurrency dropdown (1-8 requests) to settings panel, mapping to `--max-concurrent-requests`

@@ -56,7 +56,6 @@ export class Splash {
          '--model', this.options.model.id, '--binary', join(this.options.splashRoot, 'engine/splash'),
          '--port', String(port), '--serve-record', join(runtimeDir, `serve-${port}.json`),
          '--idle-release', 'off', '--api-key', this.apiKey,
-         ...(this.options.concurrency ? ['--max-concurrent-requests', String(this.options.concurrency)] : []),
          ...this.options.args ?? []];
     if (!command && !this.options.splashRoot) throw new Error('Splash managed mode needs splashRoot: the Splash.app resources directory');
     if (!command) await mkdir(runtimeDir, { recursive: true });

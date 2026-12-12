@@ -2,7 +2,7 @@
 (function (root) {
   var RESERVED = ['--model', '--host', '--port', '--max-context', '--idle-release', '--api-key',
     '--model-dir', '--draft-model', '--mmproj', '--offline', '--language-only', '--no-webui',
-    '--binary', '--serve-record', '--max-concurrent-requests'];
+    '--binary', '--serve-record'];
 
   function text(value) { return value === undefined || value === null ? '' : String(value); }
 
@@ -14,7 +14,6 @@
       args: Array.isArray(options.args) ? options.args.join('\n') : '',
       idleMinutes: typeof options.idleMs === 'number' ? String(options.idleMs < 0 ? 0 : options.idleMs / 60000) : '',
       startupMinutes: typeof options.startupMs === 'number' ? String(options.startupMs / 60000) : '',
-      concurrency: typeof options.concurrency === 'number' ? String(options.concurrency) : '',
     };
   }
 
@@ -37,12 +36,6 @@
     var startupNumber = Number(startup);
     if (startup && !(isFinite(startupNumber) && startupNumber > 0)) errors.startupMinutes = 'positive';
     set('startupMs', startup ? Math.round(startupNumber * 60000) : '');
-
-    // concurrency: 1-8, empty means Splash default (4).
-    var concurrency = form.concurrency.trim();
-    var concurrencyNumber = Number(concurrency);
-    if (concurrency && !(isFinite(concurrencyNumber) && concurrencyNumber >= 1 && concurrencyNumber <= 8)) errors.concurrency = 'range';
-    set('concurrency', concurrency ? concurrencyNumber : '');
 
     set('modelsDir', form.modelsDir.trim());
     set('splashRoot', form.splashRoot.trim());

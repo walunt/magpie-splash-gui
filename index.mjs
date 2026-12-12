@@ -28,9 +28,6 @@ export default async function SplashPlugin(input, rawOptions = {}) {
   if (options.idleMs !== undefined && !(Number.isFinite(options.idleMs) && (options.idleMs === -1 || options.idleMs > 0))) {
     throw new Error('Splash idleMs must be positive or -1 (keep mounted)');
   }
-  if (options.concurrency !== undefined && !(Number.isInteger(options.concurrency) && options.concurrency >= 1 && options.concurrency <= 8)) {
-    throw new Error('Splash concurrency must be an integer between 1 and 8');
-  }
   const splashRoot = options.splashRoot || '/Applications/Splash.app/Contents/Resources/splash';
   const runner = new ModelRunner({ ...options, splashRoot });
   let catalog = new Map();
