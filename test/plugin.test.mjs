@@ -76,7 +76,7 @@ test('panel form round-trips options and clears fields with null', async () => {
   const form = toForm(options);
   assert.equal(form.idleMinutes, '1.5');
   const { options: saved } = fromForm(form, options);
-  assert.deepEqual(JSON.parse(JSON.stringify(saved)), { ...options, modelsDir: null, startupMs: null, splashRoot: null });
+  assert.deepEqual(JSON.parse(JSON.stringify(saved)), { ...options, modelsDir: null, startupMs: null, splashRoot: null, concurrency: null });
   const cleared = fromForm({ ...form, args: '' }, options).options;
   assert.equal(cleared.args, null);
   assert.equal(cleared.apiKey, 'secret');

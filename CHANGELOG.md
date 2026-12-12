@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.7
+
+- Add concurrency dropdown (1-8 requests) to settings panel, mapping to `--max-concurrent-requests`
+- Add `concurrency` option validation in `index.mjs` (integer 1-8)
+- Pass `--max-concurrent-requests` to `server.server` when concurrency is set
+- Add `--max-concurrent-requests` to reserved args list (prevents duplicate)
+- Add `maxConcurrency: 4` to `package.json` magpie manifest (Magpie gateway-side limit)
+- Bump version to 0.2.7
+
 ## 0.2.6
 
 - Remove dead `external` mode code from `lifecycle.mjs` (leftover from the removed external-service mode)

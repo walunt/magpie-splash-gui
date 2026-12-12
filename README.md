@@ -62,6 +62,7 @@ splash/local/<模型目录名>
 | `modelsDir` | `~/Library/Application Support/Splash/models` | 模型目录 |
 | `idleMs` | `600000`（10 分钟） | 空闲多久后退出（毫秒），`-1` 表示一直挂载 |
 | `startupMs` | `300000`（5 分钟） | 启动最长等待（毫秒） |
+| `concurrency` | `4`（Splash 默认） | 最大并发请求数（1-8），更多请求同时处理但每个更慢 |
 | `args` | `[]` | 额外 serve 参数，如 `["--max-memory=28G"]` |
 
 ### 设置面板
@@ -75,6 +76,7 @@ splash/local/<模型目录名>
 - 模型目录
 - 空闲退出时间（分钟）
 - 启动等待时间（分钟）
+- 最大并发请求数（1-8）
 - 额外 serve 参数
 
 ## 工作原理

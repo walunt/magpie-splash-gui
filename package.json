@@ -1,6 +1,6 @@
 {
   "name": "magpie-splash-gui",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Use locally installed Splash models in Magpie, started on demand and released when idle.",
   "type": "module",
   "main": "./index.mjs",
@@ -20,7 +20,8 @@
     "panels": [
       { "slot": "provider", "file": "panel/index.html", "title": "Splash settings", "titles": { "zh": "Splash 设置" } },
       { "slot": "settings", "file": "panel/index.html", "title": "Splash", "titles": { "zh": "Splash" } }
-    ]
+    ],
+    "maxConcurrency": 4
   },
   "scripts": { "test": "node --test test/*.test.mjs" }
 }
