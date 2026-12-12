@@ -3,8 +3,12 @@
     zh: {
       splashRoot: 'Splash 应用目录', splashRootHint: 'Splash.app 的资源目录，默认 /Applications/Splash.app/Contents/Resources/splash。',
       modelsDir: '模型目录', modelsDirHint: '留空使用 Splash 默认安装目录；源码安装填仓库的 install/models/。',
-      idle: '空闲多久后退出（分钟）', startup: '启动最长等待（分钟）',
-      args: '额外 serve 参数', argsHint: '每行一个参数，例如 --max-memory=28G。不要填模型、端口、上下文等插件管理的参数。',
+      idle: '空闲多久后退出', startup: '启动最长等待',
+      idle1: '1 分钟', idle2: '2 分钟', idle5: '5 分钟（推荐）', idle10: '10 分钟', idle15: '15 分钟', idle30: '30 分钟', idle60: '1 小时',
+      startup5: '5 分钟', startup10: '10 分钟（推荐）', startup15: '15 分钟', startup30: '30 分钟', startup60: '1 小时',
+      args: '额外 serve 参数', argsPresets: '常用预设（点击添加）：',
+      presetMemory: '最大内存 28G', presetMemory16: '最大内存 16G', presetKV: 'KV 缓存 int8', presetState: '状态格式 fp32', presetDecode: '解码共享 0.5',
+      argsHint: '每行一个参数，例如 --max-memory=28G。不要填模型、端口、上下文等插件管理的参数。',
       save: '保存', saving: '保存中…',
       saved: '已保存。如果没有生效，关闭再开启插件。',
       failed: '保存失败：',
@@ -15,8 +19,12 @@
     en: {
       splashRoot: 'Splash app directory', splashRootHint: 'The Splash.app resources directory, defaults to /Applications/Splash.app/Contents/Resources/splash.',
       modelsDir: 'Models directory', modelsDirHint: 'Leave empty for Splash’s default install directory. For source installs use the repository’s install/models/.',
-      idle: 'Stop after idle (minutes)', startup: 'Startup timeout (minutes)',
-      args: 'Extra serve arguments', argsHint: 'One argument per line, e.g. --max-memory=28G. Do not set model, port, context or other options the plugin manages.',
+      idle: 'Stop after idle', startup: 'Startup timeout',
+      idle1: '1 minute', idle2: '2 minutes', idle5: '5 minutes (recommended)', idle10: '10 minutes', idle15: '15 minutes', idle30: '30 minutes', idle60: '1 hour',
+      startup5: '5 minutes', startup10: '10 minutes (recommended)', startup15: '15 minutes', startup30: '30 minutes', startup60: '1 hour',
+      args: 'Extra serve arguments', argsPresets: 'Common presets (click to add):',
+      presetMemory: 'Max memory 28G', presetMemory16: 'Max memory 16G', presetKV: 'KV cache int8', presetState: 'State format fp32', presetDecode: 'Decode share 0.5',
+      argsHint: 'One argument per line, e.g. --max-memory=28G. Do not set model, port, context or other options the plugin manages.',
       save: 'Save', saving: 'Saving…',
       saved: 'Saved. If it does not take effect, turn the plugin off and on.',
       failed: 'Save failed: ',
@@ -84,6 +92,21 @@
     }).then(function () {
       // options.set accepts one call per second.
       setTimeout(function () { button.disabled = false; }, 1000);
+    });
+  });
+
+  // Handle preset button clicks
+  document.querySelectorAll('.preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var arg = btn.getAttribute('data-arg');
+      var textarea = document.getElementById('args');
+      var current = textarea.value.trim();
+      if (current) {
+        textarea.value = current + '\n' + arg;
+      } else {
+        textarea.value = arg;
+      }
+      textarea.focus();
     });
   });
 

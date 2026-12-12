@@ -6,7 +6,8 @@ section[hidden] { display: none; }
 .field { display: grid; gap: 4px; }
 .field label { font-weight: 600; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-input:not([type]), textarea { width: 100%; box-sizing: border-box; }
+input:not([type]), textarea, select { width: 100%; box-sizing: border-box; }
+select { padding: 6px 8px; border: 1px solid var(--magpie-border, #ccc); border-radius: 4px; background: var(--magpie-bg); color: var(--magpie-fg); }
 textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
 small, .hint { opacity: 0.7; margin: 0; }
 .check { display: flex; gap: 6px; align-items: center; }
@@ -15,3 +16,6 @@ small, .hint { opacity: 0.7; margin: 0; }
 .actions { display: flex; gap: 12px; align-items: center; }
 #status { opacity: 0.8; }
 #error { color: #d33; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.preset { padding: 4px 8px; font-size: 12px; border: 1px solid var(--magpie-border, #ccc); border-radius: 4px; background: var(--magpie-card, #f5f5f5); color: var(--magpie-fg); cursor: pointer; }
+.preset:hover { background: var(--magpie-hover, #e5e5e5); }
