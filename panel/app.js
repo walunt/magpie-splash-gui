@@ -67,7 +67,13 @@
     var values = SplashOptions.toForm(options);
     Object.keys(values).forEach(function (key) {
       var el = form.elements[key];
-      if (el) el.value = values[key];
+      if (!el) return;
+      // For select elements, only set value if it's not empty (keep default selected)
+      if (el.tagName === 'SELECT' && !values[key]) {
+        // Don't change the value, keep the default selected option
+        return;
+      }
+      el.value = values[key];
     });
   }
 
